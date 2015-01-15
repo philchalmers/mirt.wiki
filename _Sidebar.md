@@ -1,2 +1,8 @@
 * [Home](https://github.com/philchalmers/mirt/wiki)
 * [Primary estimation functions](https://github.com/philchalmers/mirt/wiki/PEF)
+* [S4 generic methods](https://github.com/philchalmers/mirt/wiki/S4GM)
+* [Secondary computation functions](https://github.com/philchalmers/mirt/wiki/SCF)
+* [Additional helper functions](https://github.com/philchalmers/mirt/wiki/AHF) 
+* [Data examples from the package](https://github.com/philchalmers/mirt/wiki/DEP)
+* [Additional Examples](https://github.com/philchalmers/mirt/wiki/AE)
+* [Exercise files](https://github.com/philchalmers/mirt/wiki/Exercise)
