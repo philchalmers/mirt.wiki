@@ -1,6 +1,3 @@
-mirt Vignette Files
-=====================
-
 The following contains a list of links to various HTML vignettes with the `mirt` package, 
 generated using R markdown via the `knitr` package and hosted on Github.  
 
