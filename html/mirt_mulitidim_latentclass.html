@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<title>mirt example mulitidimensional latent class model</title>
+
+<script type="text/javascript">
+window.onload = function() {
+  var imgs = document.getElementsByTagName('img'), i, img;
+  for (i = 0; i < imgs.length; i++) {
+    img = imgs[i];
+    // center an image if it is the only element of its parent
+    if (img.parentElement.childElementCount === 1)
+      img.parentElement.style.textAlign = 'center';
+  }
+};
+</script>
+
+<!-- Styles for R syntax highlighter -->
+<style type="text/css">
+   pre .operator,
+   pre .paren {
+     color: rgb(104, 118, 135)
+   }
+
+   pre .literal {
+     color: #990073
+   }
+
+   pre .number {
+     color: #099;
+   }
+
+   pre .comment {
+     color: #998;
+     font-style: italic
+   }
+
+   pre .keyword {
+     color: #900;
+     font-weight: bold
+   }
+
+   pre .identifier {
+     color: rgb(0, 0, 0);
+   }
+
+   pre .string {
+     color: #d14;
+   }
+</style>
+
+<!-- R syntax highlighter -->
+<script type="text/javascript">
+var hljs=new function(){function m(p){return p.replace(/&/gm,"&amp;").replace(/</gm,"&lt;")}function f(r,q,p){return RegExp(q,"m"+(r.cI?"i":"")+(p?"g":""))}function b(r){for(var p=0;p<r.childNodes.length;p++){var q=r.childNodes[p];if(q.nodeName=="CODE"){return q}if(!(q.nodeType==3&&q.nodeValue.match(/\s+/))){break}}}function h(t,s){var p="";for(var r=0;r<t.childNodes.length;r++){if(t.childNodes[r].nodeType==3){var q=t.childNodes[r].nodeValue;if(s){q=q.replace(/\n/g,"")}p+=q}else{if(t.childNodes[r].nodeName=="BR"){p+="\n"}else{p+=h(t.childNodes[r])}}}if(/MSIE [678]/.test(navigator.userAgent)){p=p.replace(/\r/g,"\n")}return p}function a(s){var r=s.className.split(/\s+/);r=r.concat(s.parentNode.className.split(/\s+/));for(var q=0;q<r.length;q++){var p=r[q].replace(/^language-/,"");if(e[p]){return p}}}function c(q){var p=[];(function(s,t){for(var r=0;r<s.childNodes.length;r++){if(s.childNodes[r].nodeType==3){t+=s.childNodes[r].nodeValue.length}else{if(s.childNodes[r].nodeName=="BR"){t+=1}else{if(s.childNodes[r].nodeType==1){p.push({event:"start",offset:t,node:s.childNodes[r]});t=arguments.callee(s.childNodes[r],t);p.push({event:"stop",offset:t,node:s.childNodes[r]})}}}}return t})(q,0);return p}function k(y,w,x){var q=0;var z="";var s=[];function u(){if(y.length&&w.length){if(y[0].offset!=w[0].offset){return(y[0].offset<w[0].offset)?y:w}else{return w[0].event=="start"?y:w}}else{return y.length?y:w}}function t(D){var A="<"+D.nodeName.toLowerCase();for(var B=0;B<D.attributes.length;B++){var C=D.attributes[B];A+=" "+C.nodeName.toLowerCase();if(C.value!==undefined&&C.value!==false&&C.value!==null){A+='="'+m(C.value)+'"'}}return A+">"}while(y.length||w.length){var v=u().splice(0,1)[0];z+=m(x.substr(q,v.offset-q));q=v.offset;if(v.event=="start"){z+=t(v.node);s.push(v.node)}else{if(v.event=="stop"){var p,r=s.length;do{r--;p=s[r];z+=("</"+p.nodeName.toLowerCase()+">")}while(p!=v.node);s.splice(r,1);while(r<s.length){z+=t(s[r]);r++}}}}return z+m(x.substr(q))}function j(){function q(x,y,v){if(x.compiled){return}var u;var s=[];if(x.k){x.lR=f(y,x.l||hljs.IR,true);for(var w in x.k){if(!x.k.hasOwnProperty(w)){continue}if(x.k[w] instanceof Object){u=x.k[w]}else{u=x.k;w="keyword"}for(var r in u){if(!u.hasOwnProperty(r)){continue}x.k[r]=[w,u[r]];s.push(r)}}}if(!v){if(x.bWK){x.b="\\b("+s.join("|")+")\\s"}x.bR=f(y,x.b?x.b:"\\B|\\b");if(!x.e&&!x.eW){x.e="\\B|\\b"}if(x.e){x.eR=f(y,x.e)}}if(x.i){x.iR=f(y,x.i)}if(x.r===undefined){x.r=1}if(!x.c){x.c=[]}x.compiled=true;for(var t=0;t<x.c.length;t++){if(x.c[t]=="self"){x.c[t]=x}q(x.c[t],y,false)}if(x.starts){q(x.starts,y,false)}}for(var p in e){if(!e.hasOwnProperty(p)){continue}q(e[p].dM,e[p],true)}}function d(B,C){if(!j.called){j();j.called=true}function q(r,M){for(var L=0;L<M.c.length;L++){if((M.c[L].bR.exec(r)||[null])[0]==r){return M.c[L]}}}function v(L,r){if(D[L].e&&D[L].eR.test(r)){return 1}if(D[L].eW){var M=v(L-1,r);return M?M+1:0}return 0}function w(r,L){return L.i&&L.iR.test(r)}function K(N,O){var M=[];for(var L=0;L<N.c.length;L++){M.push(N.c[L].b)}var r=D.length-1;do{if(D[r].e){M.push(D[r].e)}r--}while(D[r+1].eW);if(N.i){M.push(N.i)}return f(O,M.join("|"),true)}function p(M,L){var N=D[D.length-1];if(!N.t){N.t=K(N,E)}N.t.lastIndex=L;var r=N.t.exec(M);return r?[M.substr(L,r.index-L),r[0],false]:[M.substr(L),"",true]}function z(N,r){var L=E.cI?r[0].toLowerCase():r[0];var M=N.k[L];if(M&&M instanceof Array){return M}return false}function F(L,P){L=m(L);if(!P.k){return L}var r="";var O=0;P.lR.lastIndex=0;var M=P.lR.exec(L);while(M){r+=L.substr(O,M.index-O);var N=z(P,M);if(N){x+=N[1];r+='<span class="'+N[0]+'">'+M[0]+"</span>"}else{r+=M[0]}O=P.lR.lastIndex;M=P.lR.exec(L)}return r+L.substr(O,L.length-O)}function J(L,M){if(M.sL&&e[M.sL]){var r=d(M.sL,L);x+=r.keyword_count;return r.value}else{return F(L,M)}}function I(M,r){var L=M.cN?'<span class="'+M.cN+'">':"";if(M.rB){y+=L;M.buffer=""}else{if(M.eB){y+=m(r)+L;M.buffer=""}else{y+=L;M.buffer=r}}D.push(M);A+=M.r}function G(N,M,Q){var R=D[D.length-1];if(Q){y+=J(R.buffer+N,R);return false}var P=q(M,R);if(P){y+=J(R.buffer+N,R);I(P,M);return P.rB}var L=v(D.length-1,M);if(L){var O=R.cN?"</span>":"";if(R.rE){y+=J(R.buffer+N,R)+O}else{if(R.eE){y+=J(R.buffer+N,R)+O+m(M)}else{y+=J(R.buffer+N+M,R)+O}}while(L>1){O=D[D.length-2].cN?"</span>":"";y+=O;L--;D.length--}var r=D[D.length-1];D.length--;D[D.length-1].buffer="";if(r.starts){I(r.starts,"")}return R.rE}if(w(M,R)){throw"Illegal"}}var E=e[B];var D=[E.dM];var A=0;var x=0;var y="";try{var s,u=0;E.dM.buffer="";do{s=p(C,u);var t=G(s[0],s[1],s[2]);u+=s[0].length;if(!t){u+=s[1].length}}while(!s[2]);if(D.length>1){throw"Illegal"}return{r:A,keyword_count:x,value:y}}catch(H){if(H=="Illegal"){return{r:0,keyword_count:0,value:m(C)}}else{throw H}}}function g(t){var p={keyword_count:0,r:0,value:m(t)};var r=p;for(var q in e){if(!e.hasOwnProperty(q)){continue}var s=d(q,t);s.language=q;if(s.keyword_count+s.r>r.keyword_count+r.r){r=s}if(s.keyword_count+s.r>p.keyword_count+p.r){r=p;p=s}}if(r.language){p.second_best=r}return p}function i(r,q,p){if(q){r=r.replace(/^((<[^>]+>|\t)+)/gm,function(t,w,v,u){return w.replace(/\t/g,q)})}if(p){r=r.replace(/\n/g,"<br>")}return r}function n(t,w,r){var x=h(t,r);var v=a(t);var y,s;if(v){y=d(v,x)}else{return}var q=c(t);if(q.length){s=document.createElement("pre");s.innerHTML=y.value;y.value=k(q,c(s),x)}y.value=i(y.value,w,r);var u=t.className;if(!u.match("(\\s|^)(language-)?"+v+"(\\s|$)")){u=u?(u+" "+v):v}if(/MSIE [678]/.test(navigator.userAgent)&&t.tagName=="CODE"&&t.parentNode.tagName=="PRE"){s=t.parentNode;var p=document.createElement("div");p.innerHTML="<pre><code>"+y.value+"</code></pre>";t=p.firstChild.firstChild;p.firstChild.cN=s.cN;s.parentNode.replaceChild(p.firstChild,s)}else{t.innerHTML=y.value}t.className=u;t.result={language:v,kw:y.keyword_count,re:y.r};if(y.second_best){t.second_best={language:y.second_best.language,kw:y.second_best.keyword_count,re:y.second_best.r}}}function o(){if(o.called){return}o.called=true;var r=document.getElementsByTagName("pre");for(var p=0;p<r.length;p++){var q=b(r[p]);if(q){n(q,hljs.tabReplace)}}}function l(){if(window.addEventListener){window.addEventListener("DOMContentLoaded",o,false);window.addEventListener("load",o,false)}else{if(window.attachEvent){window.attachEvent("onload",o)}else{window.onload=o}}}var e={};this.LANGUAGES=e;this.highlight=d;this.highlightAuto=g;this.fixMarkup=i;this.highlightBlock=n;this.initHighlighting=o;this.initHighlightingOnLoad=l;this.IR="[a-zA-Z][a-zA-Z0-9_]*";this.UIR="[a-zA-Z_][a-zA-Z0-9_]*";this.NR="\\b\\d+(\\.\\d+)?";this.CNR="\\b(0[xX][a-fA-F0-9]+|(\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)";this.BNR="\\b(0b[01]+)";this.RSR="!|!=|!==|%|%=|&|&&|&=|\\*|\\*=|\\+|\\+=|,|\\.|-|-=|/|/=|:|;|<|<<|<<=|<=|=|==|===|>|>=|>>|>>=|>>>|>>>=|\\?|\\[|\\{|\\(|\\^|\\^=|\\||\\|=|\\|\\||~";this.ER="(?![\\s\\S])";this.BE={b:"\\\\.",r:0};this.ASM={cN:"string",b:"'",e:"'",i:"\\n",c:[this.BE],r:0};this.QSM={cN:"string",b:'"',e:'"',i:"\\n",c:[this.BE],r:0};this.CLCM={cN:"comment",b:"//",e:"$"};this.CBLCLM={cN:"comment",b:"/\\*",e:"\\*/"};this.HCM={cN:"comment",b:"#",e:"$"};this.NM={cN:"number",b:this.NR,r:0};this.CNM={cN:"number",b:this.CNR,r:0};this.BNM={cN:"number",b:this.BNR,r:0};this.inherit=function(r,s){var p={};for(var q in r){p[q]=r[q]}if(s){for(var q in s){p[q]=s[q]}}return p}}();hljs.LANGUAGES.cpp=function(){var a={keyword:{"false":1,"int":1,"float":1,"while":1,"private":1,"char":1,"catch":1,"export":1,virtual:1,operator:2,sizeof:2,dynamic_cast:2,typedef:2,const_cast:2,"const":1,struct:1,"for":1,static_cast:2,union:1,namespace:1,unsigned:1,"long":1,"throw":1,"volatile":2,"static":1,"protected":1,bool:1,template:1,mutable:1,"if":1,"public":1,friend:2,"do":1,"return":1,"goto":1,auto:1,"void":2,"enum":1,"else":1,"break":1,"new":1,extern:1,using:1,"true":1,"class":1,asm:1,"case":1,typeid:1,"short":1,reinterpret_cast:2,"default":1,"double":1,register:1,explicit:1,signed:1,typename:1,"try":1,"this":1,"switch":1,"continue":1,wchar_t:1,inline:1,"delete":1,alignof:1,char16_t:1,char32_t:1,constexpr:1,decltype:1,noexcept:1,nullptr:1,static_assert:1,thread_local:1,restrict:1,_Bool:1,complex:1},built_in:{std:1,string:1,cin:1,cout:1,cerr:1,clog:1,stringstream:1,istringstream:1,ostringstream:1,auto_ptr:1,deque:1,list:1,queue:1,stack:1,vector:1,map:1,set:1,bitset:1,multiset:1,multimap:1,unordered_set:1,unordered_map:1,unordered_multiset:1,unordered_multimap:1,array:1,shared_ptr:1}};return{dM:{k:a,i:"</",c:[hljs.CLCM,hljs.CBLCLM,hljs.QSM,{cN:"string",b:"'\\\\?.",e:"'",i:"."},{cN:"number",b:"\\b(\\d+(\\.\\d*)?|\\.\\d+)(u|U|l|L|ul|UL|f|F)"},hljs.CNM,{cN:"preprocessor",b:"#",e:"$"},{cN:"stl_container",b:"\\b(deque|list|queue|stack|vector|map|set|bitset|multiset|multimap|unordered_map|unordered_set|unordered_multiset|unordered_multimap|array)\\s*<",e:">",k:a,r:10,c:["self"]}]}}}();hljs.LANGUAGES.r={dM:{c:[hljs.HCM,{cN:"number",b:"\\b0[xX][0-9a-fA-F]+[Li]?\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\b\\d+(?:[eE][+\\-]?\\d*)?L\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\b\\d+\\.(?!\\d)(?:i\\b)?",e:hljs.IMMEDIATE_RE,r:1},{cN:"number",b:"\\b\\d+(?:\\.\\d*)?(?:[eE][+\\-]?\\d*)?i?\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"number",b:"\\.\\d+(?:[eE][+\\-]?\\d*)?i?\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"keyword",b:"(?:tryCatch|library|setGeneric|setGroupGeneric)\\b",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\.\\.\\.",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\.\\.\\d+(?![\\w.])",e:hljs.IMMEDIATE_RE,r:10},{cN:"keyword",b:"\\b(?:function)",e:hljs.IMMEDIATE_RE,r:2},{cN:"keyword",b:"(?:if|in|break|next|repeat|else|for|return|switch|while|try|stop|warning|require|attach|detach|source|setMethod|setClass)\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"literal",b:"(?:NA|NA_integer_|NA_real_|NA_character_|NA_complex_)\\b",e:hljs.IMMEDIATE_RE,r:10},{cN:"literal",b:"(?:NULL|TRUE|FALSE|T|F|Inf|NaN)\\b",e:hljs.IMMEDIATE_RE,r:1},{cN:"identifier",b:"[a-zA-Z.][a-zA-Z0-9._]*\\b",e:hljs.IMMEDIATE_RE,r:0},{cN:"operator",b:"<\\-(?!\\s*\\d)",e:hljs.IMMEDIATE_RE,r:2},{cN:"operator",b:"\\->|<\\-",e:hljs.IMMEDIATE_RE,r:1},{cN:"operator",b:"%%|~",e:hljs.IMMEDIATE_RE},{cN:"operator",b:">=|<=|==|!=|\\|\\||&&|=|\\+|\\-|\\*|/|\\^|>|<|!|&|\\||\\$|:",e:hljs.IMMEDIATE_RE,r:0},{cN:"operator",b:"%",e:"%",i:"\\n",r:1},{cN:"identifier",b:"`",e:"`",r:0},{cN:"string",b:'"',e:'"',c:[hljs.BE],r:0},{cN:"string",b:"'",e:"'",c:[hljs.BE],r:0},{cN:"paren",b:"[[({\\])}]",e:hljs.IMMEDIATE_RE,r:0}]}};
+hljs.initHighlightingOnLoad();
+</script>
+
+
+
+<style type="text/css">
+body, td {
+   font-family: sans-serif;
+   background-color: white;
+   font-size: 13px;
+}
+
+body {
+  max-width: 800px;
+  margin: auto;
+  padding: 1em;
+  line-height: 20px;
+}
+
+tt, code, pre {
+   font-family: 'DejaVu Sans Mono', 'Droid Sans Mono', 'Lucida Console', Consolas, Monaco, monospace;
+}
+
+h1 {
+   font-size:2.2em;
+}
+
+h2 {
+   font-size:1.8em;
+}
+
+h3 {
+   font-size:1.4em;
+}
+
+h4 {
+   font-size:1.0em;
+}
+
+h5 {
+   font-size:0.9em;
+}
+
+h6 {
+   font-size:0.8em;
+}
+
+a:visited {
+   color: rgb(50%, 0%, 50%);
+}
+
+pre, img {
+  max-width: 100%;
+}
+pre {
+  overflow-x: auto;
+}
+pre code {
+   display: block; padding: 0.5em;
+}
+
+code {
+  font-size: 92%;
+  border: 1px solid #ccc;
+}
+
+code[class] {
+  background-color: #F8F8F8;
+}
+
+table, td, th {
+  border: none;
+}
+
+blockquote {
+   color:#666666;
+   margin:0;
+   padding-left: 1em;
+   border-left: 0.5em #EEE solid;
+}
+
+hr {
+   height: 0px;
+   border-bottom: none;
+   border-top-width: thin;
+   border-top-style: dotted;
+   border-top-color: #999999;
+}
+
+@media print {
+   * {
+      background: transparent !important;
+      color: black !important;
+      filter:none !important;
+      -ms-filter: none !important;
+   }
+
+   body {
+      font-size:12pt;
+      max-width:100%;
+   }
+
+   a, a:visited {
+      text-decoration: underline;
+   }
+
+   hr {
+      visibility: hidden;
+      page-break-before: always;
+   }
+
+   pre, blockquote {
+      padding-right: 1em;
+      page-break-inside: avoid;
+   }
+
+   tr, img {
+      page-break-inside: avoid;
+   }
+
+   img {
+      max-width: 100% !important;
+   }
+
+   @page :left {
+      margin: 15mm 20mm 15mm 10mm;
+   }
+
+   @page :right {
+      margin: 15mm 10mm 15mm 20mm;
+   }
+
+   p, h2, h3 {
+      orphans: 3; widows: 3;
+   }
+
+   h2, h3 {
+      page-break-after: avoid;
+   }
+}
+</style>
+
+
+
+</head>
+
+<body>
+<h1>mirt example mulitidimensional latent class model</h1>
+
+<p>Adapted from the <code>sirt</code> package  examples (<code>rasch.mirtlc</code>).</p>
+
+<pre><code class="r">library(mirt)
+library(sirt)
+
+set.seed(979)
+I &lt;- 9
+N &lt;- 5000
+b &lt;- seq( - 1.5, 1.5 , len=I)
+b &lt;- rep(b,3)
+
+# define class locations
+theta.k &lt;- c(-3.0, -4.1, -2.8 , 1.7 , 2.3 , 1.8 ,
+0.2 , 0.4 , -0.1 ,
+ 2.6 , 0.1, -0.9, -1.1 ,-0.7 , 0.9 )
+Nclasses &lt;- 5
+theta.k0 &lt;- theta.k &lt;- matrix( theta.k , Nclasses , 3 , byrow=TRUE )
+pi.k &lt;- c(.20,.25,.25,.10,.15)
+theta &lt;- theta.k[ rep( 1:Nclasses , round(N*pi.k) ) , ]
+dimensions &lt;- rep( 1:3 , each=I)
+
+# simulate item responses
+dat &lt;- matrix( NA , nrow=N , ncol=I*3)
+for (ii in 1:(3*I) ){
+dat[,ii] &lt;- 1 * ( runif(N) &lt; plogis( theta[, dimensions[ii] ] - b[ ii] ) )
+}
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code>## Warning in runif(N) &lt; plogis(theta[, dimensions[ii]] - b[ii]): longer
+## object length is not a multiple of shorter object length
+</code></pre>
+
+<pre><code class="r">colnames(dat) &lt;- paste0( rep( LETTERS[1:3] , each=I ) , 1:(3*I) )
+
+# estimate model
+mod1 &lt;- rasch.mirtlc( dat , Nclasses=Nclasses , dimensions=dimensions ,progress = FALSE,
+ modeltype=&quot;MLC1&quot; ,
+ref.item= c(5,14,23) , glob.conv=.0005, conv1=.0005)
+round(
+ cbind( mod1$theta.k , mod1$pi.k ) , 3 )
+</code></pre>
+
+<pre><code>##        [,1]   [,2]   [,3]  [,4]
+## [1,] -2.776 -3.791 -2.667 0.250
+## [2,] -0.989 -0.605  0.957 0.151
+## [3,]  0.332  0.418 -0.046 0.246
+## [4,]  2.601  0.171 -0.854 0.101
+## [5,]  1.791  2.330  1.844 0.252
+</code></pre>
+
+<pre><code class="r">cbind(
+ theta.k , pi.k )
+</code></pre>
+
+<pre><code>##                     pi.k
+## [1,] -3.0 -4.1 -2.8 0.20
+## [2,]  1.7  2.3  1.8 0.25
+## [3,]  0.2  0.4 -0.1 0.25
+## [4,]  2.6  0.1 -0.9 0.10
+## [5,] -1.1 -0.7  0.9 0.15
+</code></pre>
+
+<pre><code class="r"># plot class locations
+plot( 1:3 , mod1$theta.k[1,] , xlim=c(1,3) , ylim=c(-5,3) , col=1 , pch=1 , type=&quot;n&quot; ,
+axes=FALSE, xlab=&quot;Dimension&quot; , ylab=&quot;Location&quot;)
+axis(1 , 1:3 ) ; axis(2) ; axis(4)
+for (cc in 1:Nclasses){ # cc &lt;- 1
+lines(1:3, mod1$theta.k[cc,] , col=cc , lty=cc )
+points(1:3, mod1$theta.k[cc,] , col=cc , pch =cc )
+}
+</code></pre>
+
+<p><img src="data:image/png;base64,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" alt="plot of chunk unnamed-chunk-1"/> </p>
+
+<pre><code class="r"># estimate model with gdm function in CDM package
+library(CDM)
+</code></pre>
+
+<pre><code>## **********************************
+## ** CDM 4.0 (2014-11-21)      **
+## ** Cognitive Diagnostic Models  **
+## **********************************
+</code></pre>
+
+<pre><code class="r"># define Q-matrix
+Qmatrix &lt;- matrix(0,3*I,3)
+Qmatrix[ cbind( 1:(3*I) , rep(1:3 , each=I) ) ] &lt;- 1
+set.seed(9176)
+
+# random starting values for theta locations
+theta.k &lt;- matrix( 2*rnorm(5*3) , 5 , 3 )
+colnames(theta.k) &lt;- c(&quot;Dim1&quot;,&quot;Dim2&quot;,&quot;Dim3&quot;)
+
+# try possibly different starting values
+# estimate model in CDM
+b.constraint &lt;- cbind( c(5,14,23) , 1 , 0 )
+mod2 &lt;- CDM::gdm( dat , theta.k = theta.k , b.constraint=b.constraint, skillspace=&quot;est&quot;,
+progress=FALSE, irtmodel=&quot;1PL&quot;, Qmatrix=Qmatrix)
+summary(mod2)
+</code></pre>
+
+<pre><code>## -----------------------------------------------------------------------------
+## CDM 4.0 (2014-11-21) 
+## 
+## Date of Analysis: 2014-12-14 13:04:24 
+## Time difference of 0.8271632 secs
+## Computation Time: 0.8271632 
+## 
+## General Diagnostic Model 
+## 
+##     5000 Cases,  27 Items,  1 Group(s) , 3 Dimension(s)
+##     Saturated skill space with estimated trait grid
+## 
+## -----------------------------------------------------------------------------
+## Number of iterations = 104 
+## Deviance =  127956.1  | Log Likelihood =  -63978.06 
+## Number of persons =  5000 
+## Number of estimated parameters =  43 
+##   Number of estimated item parameters =  24 
+##        24 Intercepts and 0 Slopes 
+##        0 centered intercepts and 0 centered slopes 
+##   Number of estimated distribution parameters =  19 
+## AIC  =  128042.1  | penalty = 86    | AIC = -2*LL + 2*p  
+## AICc =  128042.9  | penalty = 86.76    | AICc = -2*LL + 2*p + 2*p*(p+1)/(n-p-1)  (bias corrected AIC)
+## BIC  =  128322.4  | penalty = 366.24    | BIC = -2*LL + log(n)*p  
+## CAIC =  128365.4  | penalty = 409.24   | CAIC = -2*LL + [log(n)+1]*p  (consistent AIC)
+## 
+## -----------------------------------------------------------------------------
+## Trait Distribution
+## 
+## M Trait:
+##          Dim1   Dim2  Dim3
+## Group1 -0.058 -0.382 -0.17
+## 
+## SD Trait:
+##        Dim1  Dim2  Dim3
+## Group1 1.94 2.327 1.715
+## 
+## Skewness Trait:
+##          Dim1   Dim2   Dim3
+## Group1 -0.258 -0.529 -0.383
+## 
+## Correlations Trait: 
+## Group 1 
+##       Dim1  Dim2  Dim3
+## Dim1 1.000 0.909 0.726
+## Dim2 0.909 1.000 0.926
+## Dim3 0.726 0.926 1.000
+## 
+## 
+## Estimated Skill Distribution
+##   theta.k.Dim1 theta.k.Dim2 theta.k.Dim3    pi.k
+## 1       -2.857       -4.023       -2.740 0.24997
+## 2        0.348        0.420       -0.051 0.24940
+## 3       -1.010       -0.619        0.962 0.15090
+## 4        2.693        0.166       -0.876 0.09868
+## 5        1.816        2.373        1.869 0.25105
+## 
+## EAP Reliability:
+##       Dim1  Dim2 Dim3
+## [1,] 0.959 0.985 0.97
+## -----------------------------------------------------------------------------
+## Item Parameters 
+##     item    N     M b.Cat1 a.Dim1 a.Dim2 a.Dim3 itemfit.rmsea
+## A1    A1 5000 0.686  1.379      1      0      0         0.014
+## A2    A2 5000 0.641  1.007      1      0      0         0.010
+## A3    A3 5000 0.591  0.617      1      0      0         0.013
+## A4    A4 5000 0.537  0.211      1      0      0         0.014
+## A5    A5 5000 0.508  0.000      1      0      0         0.010
+## A6    A6 5000 0.437 -0.508      1      0      0         0.025
+## A7    A7 5000 0.385 -0.865      1      0      0         0.007
+## A8    A8 5000 0.322 -1.307      1      0      0         0.012
+## A9    A9 5000 0.283 -1.588      1      0      0         0.014
+## B10  B10 5000 0.672  1.503      0      1      0         0.011
+## B11  B11 5000 0.631  1.101      0      1      0         0.009
+## B12  B12 5000 0.576  0.627      0      1      0         0.008
+## B13  B13 5000 0.542  0.372      0      1      0         0.017
+## B14  B14 5000 0.491  0.000      0      1      0         0.010
+## B15  B15 5000 0.427 -0.443      0      1      0         0.005
+## B16  B16 5000 0.372 -0.819      0      1      0         0.009
+## B17  B17 5000 0.326 -1.148      0      1      0         0.009
+## B18  B18 5000 0.266 -1.593      0      1      0         0.015
+## C19  C19 5000 0.705  1.509      0      0      1         0.016
+## C20  C20 5000 0.642  1.022      0      0      1         0.010
+## C21  C21 5000 0.593  0.665      0      0      1         0.013
+## C22  C22 5000 0.538  0.297      0      0      1         0.019
+## C23  C23 5000 0.492  0.000      0      0      1         0.009
+## C24  C24 5000 0.419 -0.465      0      0      1         0.008
+## C25  C25 5000 0.359 -0.844      0      0      1         0.009
+## C26  C26 5000 0.303 -1.204      0      0      1         0.011
+## C27  C27 5000 0.249 -1.574      0      0      1         0.018
+## 
+## Mean of RMSEA item fit: 0.012
+</code></pre>
+
+<pre><code class="r">#------
+# estimate model with MultiLCIRT package
+library(MultiLCIRT)
+</code></pre>
+
+<pre><code>## Loading required package: limSolve
+</code></pre>
+
+<pre><code class="r"># aggregated dataset in order to input only unique response patterns
+out &lt;- MultiLCIRT::aggr_data( as.matrix(dat) , fort=TRUE)
+S &lt;- out$data_dis
+yv &lt;- out$freq
+
+# define matrix to allocate each item to one dimension
+multi1 &lt;- matrix( 1:(3*I) , nrow=3 , byrow=TRUE )
+
+# define reference items in item-dimension allocation matrix
+multi1[ 1 , c(1,5) ] &lt;- c(5,1)
+multi1[ 2 , c(10,14) - 9 ] &lt;- c(14,9)
+multi1[ 3 , c(19,23) - 18 ] &lt;- c(23,19)
+
+# Rasch model with 5 latent classes (random start: start=1)
+mod3 &lt;- MultiLCIRT::est_multi_poly(S,yv,k=5,start=1,link=1,multi=multi1,tol=10^-5 ,
+output=TRUE , disp=TRUE , fort=TRUE)
+</code></pre>
+
+<pre><code>## *-------------------------------------------------------------------------------*
+## Model with multidimensional structure
+##             [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9]
+## Dimension 1    5    2    3    4    1    6    7    8    9
+## Dimension 2   14   11   12   13    9   15   16   17   18
+## Dimension 3   23   20   21   22   19   24   25   26   27
+## Link of type =                  1 
+## Discrimination index =          0 
+## Constraints on the difficulty = 0 
+## Type of initialization =        1 
+## *-------------------------------------------------------------------------------*
+## ------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|
+##   iteration |   classes   |    model    |      lk     |    lk-lko   |     dis     |   min(par)  |   max(par)  |
+## ------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|
+##           0 |           5 |           1 |     -106669 | 
+##           9 |           5 |           1 |    -66114.3 |    0.580923 |   0.0252784 |    -4.19239 |     2.20428 | 
+## ------------|-------------|-------------|-------------|-------------|-------------|-------------|-------------|
+## [1] -66114.34 -66114.34      0.00
+##                               scn             
+##  [1,]  3.598273e+00  3.597830e+00 4.425732e-04
+##  [2,] -5.557730e+00 -5.558133e+00 4.034966e-04
+##  [3,] -8.506102e-02 -8.543429e-02 3.732747e-04
+##  [4,]  1.920495e-01  1.920416e-01 7.898675e-06
+##  [5,]  3.832200e+00  3.831519e+00 6.807882e-04
+##  [6,]  3.254174e+00  3.253415e+00 7.586781e-04
+##  [7,]  2.956740e-01  2.949091e-01 7.649255e-04
+##  [8,] -1.453250e+00 -1.453824e+00 5.735857e-04
+##  [9,] -4.736050e+00 -4.736678e+00 6.270330e-04
+## [10,] -5.844533e+00 -5.845170e+00 6.368658e-04
+## [11,]  1.464486e+00  1.463879e+00 6.073946e-04
+## [12,] -5.376827e+00 -5.377879e+00 1.052001e-03
+## [13,] -1.209134e+01 -1.209222e+01 8.836644e-04
+## [14,]  2.616918e+00  2.616696e+00 2.220059e-04
+## [15,] -1.842522e-01 -1.843000e-01 4.779065e-05
+## [16,] -1.706825e+00 -1.707114e+00 2.891132e-04
+## [17,] -2.669009e+00 -2.669025e+00 1.570958e-05
+## [18,]  2.344749e-01  2.344605e-01 1.441998e-05
+## [19,]  1.967077e+00  1.967070e+00 6.887580e-06
+## [20,] -4.599787e-01 -4.602625e-01 2.838354e-04
+## [21,] -5.347570e-01 -5.350594e-01 3.024209e-04
+## [22,] -5.855294e-01 -5.858456e-01 3.161185e-04
+## [23,] -5.914881e-01 -5.918264e-01 3.382763e-04
+## [24,] -4.682810e-01 -4.686444e-01 3.634009e-04
+## [25,] -3.608639e-01 -3.612367e-01 3.728641e-04
+## [26,] -2.180853e-01 -2.184534e-01 3.680803e-04
+## [27,]  1.190934e+00  1.190594e+00 3.400153e-04
+## [28,]  1.705303e-13 -5.529728e-04 5.529728e-04
+## [29,]  1.525940e-01  1.523294e-01 2.645398e-04
+## [30,]  3.007458e-01  3.004243e-01 3.215009e-04
+## [31,]  4.072471e-01  4.069152e-01 3.318523e-04
+## [32,]  8.275116e-01  8.271454e-01 3.661530e-04
+## [33,]  1.009730e+00  1.009364e+00 3.659485e-04
+## [34,]  1.128243e+00  1.127890e+00 3.528170e-04
+## [35,]  1.200897e+00  1.200577e+00 3.204190e-04
+## [36,]  1.063662e+00  1.063352e+00 3.095487e-04
+## [37,]  1.459917e+00  1.459586e+00 3.304898e-04
+## [38,]  1.758218e+00  1.757871e+00 3.467854e-04
+## [39,]  2.034238e+00  2.033863e+00 3.748623e-04
+## [40,]  2.349475e+00  2.349087e+00 3.888907e-04
+## [41,]  2.328487e+00  2.328103e+00 3.841106e-04
+## [42,]  2.199458e+00  2.199085e+00 3.729146e-04
+## [43,]  1.978520e+00  1.978173e+00 3.476834e-04
+</code></pre>
+
+<pre><code class="r"># estimated location points and class probabilities in MultiLCIRT
+cbind( t( mod3$Th ) , mod3$piv )
+</code></pre>
+
+<pre><code>##         Dimension 1 Dimension 2 Dimension 3           
+## Class 1  -0.7495601  -0.3728702   0.7322292 0.22654923
+## Class 2   1.7521823   2.2042766   1.8680345 0.25204197
+## Class 3   1.1770227   0.4657538  -0.4472183 0.27101267
+## Class 4  -2.9755556  -4.1923857  -2.7399375 0.21945944
+## Class 5  -2.2018452  -2.8865600  -2.6334514 0.03093669
+</code></pre>
+
+<pre><code class="r"># compare results with rasch.mirtlc
+cbind( mod1$theta.k , mod1$pi.k )
+</code></pre>
+
+<pre><code>##            [,1]       [,2]        [,3]      [,4]
+## [1,] -2.7759840 -3.7907986 -2.66677341 0.2501500
+## [2,] -0.9891769 -0.6050983  0.95692485 0.1506892
+## [3,]  0.3315768  0.4175680 -0.04566194 0.2458049
+## [4,]  2.6005153  0.1707981 -0.85368888 0.1011480
+## [5,]  1.7910290  2.3303750  1.84441426 0.2522079
+</code></pre>
+
+<pre><code class="r"># simulated data parameters
+cbind( theta.k , pi.k )
+</code></pre>
+
+<pre><code>##             Dim1       Dim2       Dim3 pi.k
+## [1,] -1.47036160 -1.6476895 -1.3486075 0.20
+## [2,]  1.64299895 -0.6714749  2.3263009 0.25
+## [3,] -5.16325156 -1.7710264 -0.3443295 0.25
+## [4,]  0.07923444  1.0165802 -2.5669845 0.10
+## [5,]  1.34947782  1.5344728  1.0521664 0.15
+</code></pre>
+
+<pre><code class="r">#----
+# estimate model with cutomized input in mirt
+library(mirt)
+
+#-- define Theta design matrix for 5 classes
+Theta &lt;- diag(5)
+Theta &lt;- cbind( Theta , Theta , Theta )
+r1 &lt;- rownames(Theta) &lt;- paste0(&quot;C&quot;,1:5)
+colnames(Theta) &lt;- c( paste0(r1 , &quot;D1&quot;) , paste0(r1 , &quot;D2&quot;) , paste0(r1 , &quot;D3&quot;) )
+Theta
+</code></pre>
+
+<pre><code>##    C1D1 C2D1 C3D1 C4D1 C5D1 C1D2 C2D2 C3D2 C4D2 C5D2 C1D3 C2D3 C3D3 C4D3
+## C1    1    0    0    0    0    1    0    0    0    0    1    0    0    0
+## C2    0    1    0    0    0    0    1    0    0    0    0    1    0    0
+## C3    0    0    1    0    0    0    0    1    0    0    0    0    1    0
+## C4    0    0    0    1    0    0    0    0    1    0    0    0    0    1
+## C5    0    0    0    0    1    0    0    0    0    1    0    0    0    0
+##    C5D3
+## C1    0
+## C2    0
+## C3    0
+## C4    0
+## C5    1
+</code></pre>
+
+<pre><code class="r">I &lt;- ncol(dat) # I = 27
+mirtmodel &lt;- mirt::mirt.model(&quot;
+C1D1 = 1-9 
+C2D1 = 1-9 
+C3D1 = 1-9 
+C4D1 = 1-9 
+C5D1 = 1-9
+C1D2 = 10-18 
+C2D2 = 10-18 
+C3D2 = 10-18 
+C4D2 = 10-18 
+C5D2 = 10-18
+C1D3 = 19-27 
+C2D3 = 19-27 
+C3D3 = 19-27 
+C4D3 = 19-27 
+C5D3 = 19-27
+CONSTRAIN = (1-9,a1),(1-9,a2),(1-9,a3),(1-9,a4),(1-9,a5),
+(10-18,a6),(10-18,a7),(10-18,a8),(10-18,a9),(10-18,a10),
+(19-27,a11),(19-27,a12),(19-27,a13),(19-27,a14),(19-27,a15)
+&quot;)
+
+#-- get initial parameter values
+mod.pars &lt;- mirt::mirt(dat, model=mirtmodel , pars = &quot;values&quot;)
+
+#-- redefine initial parameter values
+# set all d parameters initially to zero
+ind &lt;- which( ( mod.pars$name == &quot;d&quot; ) )
+mod.pars[ ind ,&quot;value&quot; ] &lt;- 0
+
+# fix item difficulties of reference items to zero
+mod.pars[ ind[ c(5,14,23) ] , &quot;est&quot;] &lt;- FALSE
+mod.pars[ind,]
+</code></pre>
+
+<pre><code>##     group item class name parnum value lbound ubound   est prior.type
+## 16    all   A1  dich    d     16     0   -Inf    Inf  TRUE       none
+## 34    all   A2  dich    d     34     0   -Inf    Inf  TRUE       none
+## 52    all   A3  dich    d     52     0   -Inf    Inf  TRUE       none
+## 70    all   A4  dich    d     70     0   -Inf    Inf  TRUE       none
+## 88    all   A5  dich    d     88     0   -Inf    Inf FALSE       none
+## 106   all   A6  dich    d    106     0   -Inf    Inf  TRUE       none
+## 124   all   A7  dich    d    124     0   -Inf    Inf  TRUE       none
+## 142   all   A8  dich    d    142     0   -Inf    Inf  TRUE       none
+## 160   all   A9  dich    d    160     0   -Inf    Inf  TRUE       none
+## 178   all  B10  dich    d    178     0   -Inf    Inf  TRUE       none
+## 196   all  B11  dich    d    196     0   -Inf    Inf  TRUE       none
+## 214   all  B12  dich    d    214     0   -Inf    Inf  TRUE       none
+## 232   all  B13  dich    d    232     0   -Inf    Inf  TRUE       none
+## 250   all  B14  dich    d    250     0   -Inf    Inf FALSE       none
+## 268   all  B15  dich    d    268     0   -Inf    Inf  TRUE       none
+## 286   all  B16  dich    d    286     0   -Inf    Inf  TRUE       none
+## 304   all  B17  dich    d    304     0   -Inf    Inf  TRUE       none
+## 322   all  B18  dich    d    322     0   -Inf    Inf  TRUE       none
+## 340   all  C19  dich    d    340     0   -Inf    Inf  TRUE       none
+## 358   all  C20  dich    d    358     0   -Inf    Inf  TRUE       none
+## 376   all  C21  dich    d    376     0   -Inf    Inf  TRUE       none
+## 394   all  C22  dich    d    394     0   -Inf    Inf  TRUE       none
+## 412   all  C23  dich    d    412     0   -Inf    Inf FALSE       none
+## 430   all  C24  dich    d    430     0   -Inf    Inf  TRUE       none
+## 448   all  C25  dich    d    448     0   -Inf    Inf  TRUE       none
+## 466   all  C26  dich    d    466     0   -Inf    Inf  TRUE       none
+## 484   all  C27  dich    d    484     0   -Inf    Inf  TRUE       none
+##     prior_1 prior_2
+## 16      NaN     NaN
+## 34      NaN     NaN
+## 52      NaN     NaN
+## 70      NaN     NaN
+## 88      NaN     NaN
+## 106     NaN     NaN
+## 124     NaN     NaN
+## 142     NaN     NaN
+## 160     NaN     NaN
+## 178     NaN     NaN
+## 196     NaN     NaN
+## 214     NaN     NaN
+## 232     NaN     NaN
+## 250     NaN     NaN
+## 268     NaN     NaN
+## 286     NaN     NaN
+## 304     NaN     NaN
+## 322     NaN     NaN
+## 340     NaN     NaN
+## 358     NaN     NaN
+## 376     NaN     NaN
+## 394     NaN     NaN
+## 412     NaN     NaN
+## 430     NaN     NaN
+## 448     NaN     NaN
+## 466     NaN     NaN
+## 484     NaN     NaN
+</code></pre>
+
+<pre><code class="r"># initial item parameters of cluster locations (a1,...,a15)
+ind &lt;- which( ( mod.pars$name %in% paste0(&quot;a&quot;, c(1,6,11) ) ) &amp; ( mod.pars$est ) )
+mod.pars[ind,&quot;value&quot;] &lt;- -2
+ind &lt;- which( ( mod.pars$name %in% paste0(&quot;a&quot;, c(1,6,11)+1 ) ) &amp; ( mod.pars$est ) )
+mod.pars[ind,&quot;value&quot;] &lt;- -1
+ind &lt;- which( ( mod.pars$name %in% paste0(&quot;a&quot;, c(1,6,11)+2 ) ) &amp; ( mod.pars$est ) )
+mod.pars[ind,&quot;value&quot;] &lt;- 0
+ind &lt;- which( ( mod.pars$name %in% paste0(&quot;a&quot;, c(1,6,11)+3 ) ) &amp; ( mod.pars$est ) )
+mod.pars[ind,&quot;value&quot;] &lt;- 1
+ind &lt;- which( ( mod.pars$name %in% paste0(&quot;a&quot;, c(1,6,11)+4 ) ) &amp; ( mod.pars$est ) )
+mod.pars[ind,&quot;value&quot;] &lt;- 0
+
+#-- define prior for latent class analysis
+lca_prior &lt;- function(Theta,Etable){
+TP &lt;- nrow(Theta)
+if ( is.null(Etable) ){ prior &lt;- rep( 1/TP , TP ) }
+if ( ! is.null(Etable) ){
+prior &lt;- ( rowSums(Etable[ , seq(1,2*I,2)]) + rowSums(Etable[,seq(2,2*I,2)]) )/I
+}
+prior &lt;- prior / sum(prior)
+return(prior)
+}
+
+#-- estimate model in mirt
+mod4 &lt;- mirt::mirt(dat, mirtmodel , pars = mod.pars , verbose=FALSE ,
+technical = list( customTheta=Theta , customPriorFun = lca_prior ,
+MAXQUAD = 1E20) )
+</code></pre>
+
+<pre><code>## EM quadrature for high dimensional models are better handled
+##                                      with the &quot;QMCEM&quot; method
+</code></pre>
+
+<pre><code class="r"># correct number of estimated parameters
+mod4@nest &lt;- as.integer(sum(mod.pars$est) + nrow(Theta)-1 )
+
+# extract coefficients
+# source.all(pfsirt)
+cmod4 &lt;- mirt.wrapper.coef(mod4)
+
+# estimated item difficulties
+dfr &lt;- data.frame( &quot;sim&quot;=b , &quot;mirt&quot;=-cmod4$coef$d , &quot;sirt&quot;=mod1$item$thresh )
+round( dfr , 4 )
+</code></pre>
+
+<pre><code>##       sim    mirt    sirt
+## 1  -1.500 -1.3775 -1.3382
+## 2  -1.125 -1.0051 -0.9774
+## 3  -0.750 -0.6149 -0.6016
+## 4  -0.375 -0.2092 -0.2060
+## 5   0.000  0.0000  0.0000
+## 6   0.375  0.5092  0.4984
+## 7   0.750  0.8668  0.8504
+## 8   1.125  1.3087  1.2847
+## 9   1.500  1.5898  1.5620
+## 10 -1.500 -1.5025 -1.4499
+## 11 -1.125 -1.1000 -1.0735
+## 12 -0.750 -0.6268 -0.6168
+## 13 -0.375 -0.3717 -0.3662
+## 14  0.000  0.0000  0.0000
+## 15  0.375  0.4440  0.4399
+## 16  0.750  0.8201  0.8100
+## 17  1.125  1.1484  1.1332
+## 18  1.500  1.5933  1.5694
+## 19 -1.500 -1.5098 -1.4679
+## 20 -1.125 -1.0229 -0.9983
+## 21 -0.750 -0.6657 -0.6518
+## 22 -0.375 -0.2979 -0.2918
+## 23  0.000  0.0000  0.0000
+## 24  0.375  0.4645  0.4590
+## 25  0.750  0.8431  0.8334
+## 26  1.125  1.2034  1.1896
+## 27  1.500  1.5730  1.5548
+</code></pre>
+
+<pre><code class="r">sessionInfo()
+</code></pre>
+
+<pre><code>## R version 3.1.2 (2014-10-31)
+## Platform: x86_64-pc-linux-gnu (64-bit)
+## 
+## locale:
+##  [1] LC_CTYPE=en_CA.UTF-8       LC_NUMERIC=C              
+##  [3] LC_TIME=en_CA.UTF-8        LC_COLLATE=en_CA.UTF-8    
+##  [5] LC_MONETARY=en_CA.UTF-8    LC_MESSAGES=en_CA.UTF-8   
+##  [7] LC_PAPER=en_CA.UTF-8       LC_NAME=C                 
+##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+## [11] LC_MEASUREMENT=en_CA.UTF-8 LC_IDENTIFICATION=C       
+## 
+## attached base packages:
+## [1] methods   stats4    stats     graphics  grDevices utils     datasets 
+## [8] base     
+## 
+## other attached packages:
+##  [1] MultiLCIRT_2.7   limSolve_1.5.5.1 CDM_4.0          sirt_1.2        
+##  [5] ltm_1.0-0        polycor_0.7-8    sfsmisc_1.0-26   mvtnorm_1.0-1   
+##  [9] msm_1.4          MASS_7.3-35      mirt_1.7         lattice_0.20-29 
+## [13] knitr_1.8       
+## 
+## loaded via a namespace (and not attached):
+##  [1] acepack_1.3-3.3       bitops_1.0-6          boot_1.3-13          
+##  [4] car_2.0-22            cluster_1.15.3        coda_0.16-1          
+##  [7] colorspace_1.2-4      combinat_0.0-8        corpcor_1.6.7        
+## [10] d3Network_0.5.1       digest_0.6.6          ellipse_0.3-8        
+## [13] evaluate_0.5.5        expm_0.99-1.1         fdrtool_1.2.13       
+## [16] flexmix_2.3-12        foreign_0.8-61        formatR_1.0          
+## [19] Formula_1.1-2         ggm_2.2               ggplot2_1.0.0        
+## [22] glasso_1.8            GPArotation_2014.11-1 grid_3.1.2           
+## [25] gtable_0.1.2          gtools_3.4.1          Hmisc_3.14-6         
+## [28] huge_1.2.6            ic.infer_1.1-5        igraph_0.7.1         
+## [31] jpeg_0.1-8            kappalab_0.4-6        kernlab_0.9-19       
+## [34] latticeExtra_0.6-26   lavaan_0.5-17         lisrelToR_0.1.4      
+## [37] lme4_1.1-7            lpSolve_5.6.7         markdown_0.7.4       
+## [40] Matrix_1.1-4          matrixcalc_1.0-3      mime_0.2             
+## [43] minqa_1.2.4           mnormt_1.5-1          modeltools_0.2-21    
+## [46] mRm_1.1.5             munsell_0.4.2         nlme_3.1-118         
+## [49] nloptr_1.0.4          nnet_7.3-8            numDeriv_2012.9-1    
+## [52] parallel_3.1.2        pbivnorm_0.5-1        pixmap_0.4-11        
+## [55] plyr_1.8.1            png_0.1-7             proto_0.3-10         
+## [58] psych_1.4.8.11        psychomix_1.1-1       psychotools_0.3-0    
+## [61] qgraph_1.3            quadprog_1.5-5        RColorBrewer_1.1-2   
+## [64] Rcpp_0.11.3           RCurl_1.95-4.5        reshape2_1.4.1       
+## [67] rjson_0.2.15          rockchalk_1.8.86      rpart_4.1-8          
+## [70] rtiff_1.4.4           scales_0.2.4          sem_3.1-5            
+## [73] semPlot_1.0.1         sendplot_4.0.0        sm_2.2-5.4           
+## [76] sna_2.3-2             splines_3.1.2         stringr_0.6.2        
+## [79] survival_2.37-7       TAM_1.2               tensor_1.5           
+## [82] tools_3.1.2           whisker_0.3-2         XML_3.98-1.1
+</code></pre>
+
+</body>
+
+</html>

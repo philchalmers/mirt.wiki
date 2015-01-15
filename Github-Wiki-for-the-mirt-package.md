@@ -1,1 +1,0 @@
-Welcome to the `mirt` wiki! This is a site where you can post useful examples examples of using `mirt`'s functions that aren't demonstrated in the package.
