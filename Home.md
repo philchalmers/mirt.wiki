@@ -90,6 +90,6 @@ generated using R markdown via the `knitr` package and hosted on Github.
 
 ### User contributions
 
-If you would like to contribute your own to the collection then feel free to send along your 
+If you would like to contribute additional examples to the collection then feel free to send along your 
 source file (`.Rmd`) to `rphilip.chalmers@gmail.com` and I'll add it to the appropriate package 
 locations on Github. 
