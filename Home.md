@@ -6,7 +6,7 @@ often generated using R markdown via the `knitr` package and hosted on Github.
 ### 2015 Workshop in Zurich, Switzerland
 
 - [Day 1](http://philchalmers.github.io/mirt/extra/mirt-Workshop-2015_Day-1.pdf) and 
-[Day 2](mirt-Workshop-2015_Day-2.pdf)
+[Day 2](http://philchalmers.github.io/mirt/extra/mirt-Workshop-2015_Day-2.pdf)
 - [Examples](http://philchalmers.github.io/mirt/extra/Examples.zip)
 - Exercise files ([unanswered](http://philchalmers.github.io/mirt/extra/Exercises_na.zip), 
 [answered](http://philchalmers.github.io/mirt/extra/Exercises.zip))
