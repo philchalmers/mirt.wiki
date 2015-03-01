@@ -1,5 +1,15 @@
-The following contains a list of links to various HTML vignettes with the `mirt` package, 
-generated using R markdown via the `knitr` package and hosted on Github.  
+The following contains a list of links to various HTML, pdf, and zip files with the `mirt` package, 
+often generated using R markdown via the `knitr` package and hosted on Github. 
+
+# Recent workshop files
+
+### 2015 Workshop in Zurich, Switzerland
+
+Files:
+
+- [Day 1](http://philchalmers.github.io/mirt/extra/mirt-Workshop-2015_Day-1.pdf) and [Day 2](mirt-Workshop-2015_Day-2.pdf)
+- [Examples](http://philchalmers.github.io/mirt/extra/Examples.zip)
+- Exercise files ([unanswered](http://philchalmers.github.io/mirt/extra/Exercises_na.zip), [answered](http://philchalmers.github.io/mirt/extra/Exercises.zip))
 
 # mirt HTML function help files
 
@@ -62,13 +72,6 @@ generated using R markdown via the `knitr` package and hosted on Github.
 - [LSAT7](http://philchalmers.github.io/mirt/html/LSAT7.html)
 - [SAT12](http://philchalmers.github.io/mirt/html/SAT12.html)
 - [Science](http://philchalmers.github.io/mirt/html/Science.html)
-
-# Exercise files from 2013 presentation about mirt in Klagenfurt, Austria
-
-- [Exercise 1](http://philchalmers.github.io/mirt/html/Exercise_01.html)
-- [Exercise 2](http://philchalmers.github.io/mirt/html/Exercise_02.html)
-- [Exercise 3](http://philchalmers.github.io/mirt/html/Exercise_03.html)
-- [Exercise 4](http://philchalmers.github.io/mirt/html/Exercise_04.html)
 
 # Additional Examples
 
