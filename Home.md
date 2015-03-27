@@ -13,7 +13,7 @@ often generated using R markdown via the `knitr` package and hosted on Github.
 
 # mirt HTML function help files
 
-Use [this index](http://philchalmers.github.io/mirt/00Index.html) to navigate the evaluated help files.
+Use [this index](http://philchalmers.github.io/mirt/html/00Index.html) to navigate the evaluated help files.
 
 # Additional Examples
 
