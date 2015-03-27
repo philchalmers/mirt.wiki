@@ -13,65 +13,7 @@ often generated using R markdown via the `knitr` package and hosted on Github.
 
 # mirt HTML function help files
 
-### Primary estimation functions
-
-- [mirt](http://philchalmers.github.io/mirt/html/mirt.html)
-- [bfactor](http://philchalmers.github.io/mirt/html/bfactor.html)
-- [mixedmirt](http://philchalmers.github.io/mirt/html/mixedmirt.html)
-- [multipleGroup](http://philchalmers.github.io/mirt/html/multipleGroup.html)
-- [mdirt](http://philchalmers.github.io/mirt/html/mdirt.html)
-
-### S4 generic methods
-
-- [print](http://philchalmers.github.io/mirt/html/print-method.html)
-- [show](http://philchalmers.github.io/mirt/html/show-method.html)
-- [summary](http://philchalmers.github.io/mirt/html/summary-method.html)
-- [coef](http://philchalmers.github.io/mirt/html/coef-method.html)
-- [anova](http://philchalmers.github.io/mirt/html/anova-method.html)
-- [residuals](http://philchalmers.github.io/mirt/html/residuals-method.html)
-- [plot](http://philchalmers.github.io/mirt/html/plot-method.html)
-
-### Secondary computation functions
-
-- [boot.mirt](http://philchalmers.github.io/mirt/html/boot.mirt.html)
-- [DIF](http://philchalmers.github.io/mirt/html/DIF.html)
-- [DTF](http://philchalmers.github.io/mirt/html/DTF.html)
-- [fscores](http://philchalmers.github.io/mirt/html/fscores.html)
-- [itemfit](http://philchalmers.github.io/mirt/html/itemfit.html)
-- [itemplot](http://philchalmers.github.io/mirt/html/itemplot.html)
-- [M2](http://philchalmers.github.io/mirt/html/M2.html)
-- [personfit](http://philchalmers.github.io/mirt/html/personfit.html)
-- [PLCI.mirt](http://philchalmers.github.io/mirt/html/PLCI.mirt.html)
-- [randef](http://philchalmers.github.io/mirt/html/randef.html)
-- [wald](http://philchalmers.github.io/mirt/html/wald.html)
-
-### Additional helper functions
-
-- [averageMI](http://philchalmers.github.io/mirt/html/averageMI.html)
-- [createItem](http://philchalmers.github.io/mirt/html/createItem.html)
-- [expand.table](http://philchalmers.github.io/mirt/html/expand.table.html)
-- [extract.item](http://philchalmers.github.io/mirt/html/extract.item.html)
-- [extract.group](http://philchalmers.github.io/mirt/html/extract.group.html)
-- [imputeMissing](http://philchalmers.github.io/mirt/html/imputeMissing.html)
-- [key2binary](http://philchalmers.github.io/mirt/html/key2binary.html)
-- [mirtCluster](http://philchalmers.github.io/mirt/html/mirtCluster.html)
-- [mod2values](http://philchalmers.github.io/mirt/html/mod2values.html)
-- [read.mirt](http://philchalmers.github.io/mirt/html/read.mirt.html)
-- [expected.item](http://philchalmers.github.io/mirt/html/expected.item.html)
-- [expected.test](http://philchalmers.github.io/mirt/html/expected.test.html)
-- [iteminfo](http://philchalmers.github.io/mirt/html/iteminfo.html)
-- [probtrace](http://philchalmers.github.io/mirt/html/probtrace.html)
-- [testinfo](http://philchalmers.github.io/mirt/html/testinfo.html)
-- [simdata](http://philchalmers.github.io/mirt/html/simdata.html)
-
-### Data examples from the package
-
-- [Bock1997](http://philchalmers.github.io/mirt/html/Bock1997.html)
-- [deAyla](http://philchalmers.github.io/mirt/html/deAyala.html)
-- [LSAT6](http://philchalmers.github.io/mirt/html/LSAT6.html)
-- [LSAT7](http://philchalmers.github.io/mirt/html/LSAT7.html)
-- [SAT12](http://philchalmers.github.io/mirt/html/SAT12.html)
-- [Science](http://philchalmers.github.io/mirt/html/Science.html)
+Use [this index](http://philchalmers.github.io/mirt/00Index.html) to navigate the evaluated help files.
 
 # Additional Examples
 
