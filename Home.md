@@ -21,7 +21,7 @@ Use [this index](http://philchalmers.github.io/mirt/html/00Index.html) to naviga
 - [ltm models with mirt](http://philchalmers.github.io/mirt/html/ltm_models_with_mirt.html)
 - [Nonlinear parameter constraint example with Rasch model](http://philchalmers.github.io/mirt/html/Three-Rasch.html)
 
-### mirt examples adapted from the sirt package
+### mirt examples adapted from the sirt package (many of these are now available natively with the `mdirt()` function)
 
 - [Grade of Membership Model](http://philchalmers.github.io/mirt/html/mirt_graded_membership.html)
 - [Mixture Rasch Model](http://philchalmers.github.io/mirt/html/mirt_mixed_Rasch.html)
