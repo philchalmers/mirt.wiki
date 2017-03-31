@@ -1,5 +1,5 @@
 The following contains a list of links to various HTML, pdf, and zip files with the `mirt` package, 
-often generated using R markdown via the `knitr` package and hosted on Github. 
+often generated using R markdown via the `knitr` package and hosted on Github. This wiki is largely intended as an extension to the [mirt JSS publication](https://www.jstatsoft.org/article/view/v048i06), which is now largely out of date (though I nevertheless appreciate the citations whenever it is used!). 
 
 # Recent workshop files
 
