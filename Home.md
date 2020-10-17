@@ -30,9 +30,3 @@ Use [this index](http://philchalmers.github.io/mirt/docs/index.html) to navigate
 - [Ramsay Quotient Model](http://philchalmers.github.io/mirt/html/mirt_ramsay_quotient.html) 
 - [DINA Model](http://philchalmers.github.io/mirt/html/mirt_DINA.html)
 - [Located Latent Class Model](http://philchalmers.github.io/mirt/html/mirt_located_lca.html) 
-
-### User contributions
-
-If you would like to contribute additional examples to the collection then feel free to send along your 
-source file (`.Rmd`) to `rphilip.chalmers@gmail.com` and I'll add it to the appropriate package 
-locations on Github. 
