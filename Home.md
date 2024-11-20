@@ -15,7 +15,7 @@ Note that all the files below can be downloaded manually from the associated `gi
 
 # mirt HTML function help files
 
-Use [this index](http://philchalmers.github.io/mirt/html/00Index.html) to navigate the evaluated help files.
+Use [this index](https://philchalmers.github.io/mirt/reference/index.html) to navigate the evaluated help files.
 
 # Additional Examples
 
